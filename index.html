@@ -1,3 +1,359 @@
----
-layout: home
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>grok-bot-clipper - Capture Web Pages, Screenshots and Posts</title>
+<meta name="description" content="grok-bot-clipper is an unofficial Grok Bot browser extension for Chrome and Firefox. Capture web pages, screenshots and social posts, collect context, and send it to your BOTs. Simple Windows download guide for everyday users.">
+<meta name="keywords" content="browser-extension, chrome-extension, context, firefox-extension, grok-bot, screenshots, unofficial, web-clipper, grok-bot-clipper, web capture, social post capture">
+<meta name="author" content="grok-bot-clipper">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/Ryangigs/grok-bot-clipper">
+<meta property="og:type" content="website">
+<meta property="og:title" content="grok-bot-clipper - Capture Web Pages, Screenshots and Posts">
+<meta property="og:description" content="Unofficial Grok Bot browser extension. Capture web pages, screenshots and social posts, collect context, and send it to your BOTs. Free download guide for Windows users.">
+<meta property="og:url" content="https://github.com/Ryangigs/grok-bot-clipper">
+<meta property="og:site_name" content="grok-bot-clipper">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="grok-bot-clipper - Capture Web Pages, Screenshots and Posts">
+<meta name="twitter:description" content="Unofficial Grok Bot browser extension for capturing pages, screenshots and social posts, then sending them to your BOTs.">
+<meta name="theme-color" content="#6d28d9">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "grok-bot-clipper",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Windows",
+  "description": "Unofficial Grok Bot browser extension for capturing web pages, screenshots and social posts, collecting context, and sending it to your BOTs.",
+  "url": "https://github.com/Ryangigs/grok-bot-clipper",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f4f6fb;
+    color: #1f2430;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 18px 60px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(31, 36, 48, 0.08);
+    padding: 32px 28px;
+    margin-bottom: 26px;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.3;
+    margin: 0 0 14px;
+    color: #141824;
+    letter-spacing: -0.5px;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: 1.35rem;
+    line-height: 1.35;
+    margin: 0 0 14px;
+    color: #141824;
+    font-weight: 700;
+  }
+  h3 {
+    font-size: 1.05rem;
+    margin: 22px 0 8px;
+    color: #2b3242;
+    font-weight: 700;
+  }
+  p { margin: 0 0 16px; color: #3b424f; }
+  ul, ol { margin: 0 0 16px; padding-left: 22px; }
+  li { margin-bottom: 9px; color: #3b424f; }
+  strong { color: #141824; }
+  a { color: #6d28d9; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 16px 34px;
+    border-radius: 12px;
+    text-decoration: none !important;
+    box-shadow: 0 8px 20px rgba(109, 40, 217, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(109, 40, 217, 0.34);
+  }
+  .btn-wrap {
+    text-align: center;
+    margin: 30px 0 10px;
+  }
+  .note {
+    font-size: 0.92rem;
+    color: #6b7280;
+    text-align: center;
+    margin: 14px 0 0;
+  }
+  .lede {
+    font-size: 1.08rem;
+    color: #3b424f;
+  }
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 6px;
+  }
+  .tile {
+    flex: 1 1 240px;
+    background: #f8f9fd;
+    border: 1px solid #e6e9f2;
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .tile h3 { margin-top: 0; }
+  .tile p { margin: 0; font-size: 0.96rem; }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps li {
+    position: relative;
+    padding-left: 46px;
+    margin-bottom: 18px;
+  }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #ede9fe;
+    color: #6d28d9;
+    font-weight: 800;
+    text-align: center;
+    line-height: 30px;
+    font-size: 0.95rem;
+  }
+  .faq-item { border-top: 1px solid #eceff6; padding-top: 16px; margin-top: 16px; }
+  .faq-item:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+  .faq-item h3 { margin: 0 0 6px; }
+  .faq-item p { margin: 0; }
+  .callout {
+    background: #f4f1ff;
+    border-left: 4px solid #7c3aed;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 22px 0;
+  }
+  .callout p { margin: 0; }
+  footer {
+    text-align: center;
+    font-size: 0.88rem;
+    color: #6b7280;
+    padding: 10px 12px 0;
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .card { padding: 24px 18px; border-radius: 14px; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.2rem; }
+    .btn { display: block; padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="card">
+    <h1>🧩 grok-bot-clipper - Capture Web Context Instantly</h1>
+    <p class="lede">grok-bot-clipper is an unofficial browser extension that lets you grab the parts of the web that matter. Capture a full web page, take a clean screenshot, or save a social post, then collect all of that context in one place and send it to your BOTs. No coding, no complicated setup, and no account juggling.</p>
+    <p class="lede">If you have ever tried to explain a web page to a chat assistant by copying and pasting bits and pieces, this is the tool that ends that routine. You point, you click, and the content travels with you.</p>
+
+    <div class="btn-wrap">
+      <a class="btn" href="https://github.com/Ryangigs/grok-bot-clipper">Get grok-bot-clipper</a>
+      <p class="note">Free download from the official project page</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>✨ What You Can Do With It</h2>
+    <p>Everything in grok-bot-clipper is built around one idea: getting the right information out of a web page quickly and cleanly, so it can be used as useful context. Here is what that looks like in daily use.</p>
+    <div class="grid">
+      <div class="tile">
+        <h3>📄 Clip a Whole Page</h3>
+        <p>Save the readable content of an article, blog post, documentation page, or product listing in a single click, without menus or clutter.</p>
+      </div>
+      <div class="tile">
+        <h3>📸 Capture Screenshots</h3>
+        <p>Take a screenshot of what you see, or of a full scrolling page, and keep it attached to the rest of your collected material.</p>
+      </div>
+      <div class="tile">
+        <h3>💬 Save Social Posts</h3>
+        <p>Grab a post, thread, or conversation from social platforms so the original wording stays intact instead of being retyped.</p>
+      </div>
+      <div class="tile">
+        <h3>🧠 Collect Context</h3>
+        <p>Build up a set of clippings that belong together, so a single topic, question, or project has all its background in one place.</p>
+      </div>
+      <div class="tile">
+        <h3>🤖 Send to Your BOTs</h3>
+        <p>Pass the collected context to your BOTs so they can work with the real material instead of a vague description of it.</p>
+      </div>
+      <div class="tile">
+        <h3>🌐 Chrome and Firefox</h3>
+        <p>Works as a browser extension on Chrome and Firefox, so you can keep the same workflow across your usual browser.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🧠 How It Works</h2>
+    <p>The extension lives in your browser toolbar. Once it is installed, it is always one click away, on any page you happen to be reading.</p>
+    <ol class="steps">
+      <li><strong>Open the page you care about.</strong> It can be an article, a help page, a product page, a social post, or anything else you would normally copy by hand.</li>
+      <li><strong>Click the grok-bot-clipper button.</strong> Choose whether you want the page content, a screenshot, or a social post captured.</li>
+      <li><strong>Let it collect the context.</strong> Everything you capture is gathered together so related pieces stay grouped instead of scattered across tabs and notes.</li>
+      <li><strong>Send it to your BOTs.</strong> Hand the collected context over so your BOTs have the actual source material to work from.</li>
+    </ol>
+    <p>There is nothing to configure before your first capture. You can start with a single page, see how it feels, and build up your collection from there.</p>
+  </div>
+
+  <div class="card">
+    <h2>🚀 Download and Get Started</h2>
+    <p>Getting grok-bot-clipper onto your Windows computer is a short process. Everything begins on the project page, which is the only place you need to visit.</p>
+
+    <div class="callout">
+      <p><strong>Download link:</strong> <a href="https://github.com/Ryangigs/grok-bot-clipper">https://github.com/Ryangigs/grok-bot-clipper</a> — Visit this link to download the application.</p>
+    </div>
+
+    <div class="btn-wrap">
+      <a class="btn" href="https://github.com/Ryangigs/grok-bot-clipper">Download grok-bot-clipper</a>
+      <p class="note">Opens the project page in your browser</p>
+    </div>
+
+    <h3>Step by step on Windows</h3>
+    <ol class="steps">
+      <li><strong>Open your browser.</strong> Use Chrome, Firefox, or any browser you normally use on your Windows computer.</li>
+      <li><strong>Visit the download link above.</strong> Visit this link to download the application. The project page will open in a new tab.</li>
+      <li><strong>Follow the instructions on that page.</strong> The page shows the current download and setup notes for the extension, kept up to date by the project itself.</li>
+      <li><strong>Keep the file somewhere you can find it.</strong> Put the downloaded item in your Downloads folder or on your Desktop so it is easy to reach.</li>
+      <li><strong>Add the extension to your browser.</strong> Follow the guidance on the project page for adding it to Chrome or Firefox. Browsers usually ask you to confirm before anything new is added, which is normal.</li>
+      <li><strong>Pin the button.</strong> Once the extension is in place, pin its icon to your toolbar so you can reach it with a single click.</li>
+      <li><strong>Try your first capture.</strong> Open any web page you like and click the icon. If something appears, you are already set up.</li>
+    </ol>
+    <p>If you are not sure whether a step applies to you, read the notes on the project page first. They describe the current version of the extension and how it is meant to be added to a browser.</p>
+  </div>
+
+  <div class="card">
+    <h2>💻 What You Need</h2>
+    <p>You do not need to be technical to use grok-bot-clipper, but a few ordinary things should be in place before you start.</p>
+    <ul>
+      <li><strong>A Windows computer</strong> with a modern browser installed, such as Chrome or Firefox.</li>
+      <li><strong>An internet connection</strong> so you can reach the download page and load the pages you want to capture.</li>
+      <li><strong>Permission to add extensions</strong> to your browser. On a shared or work computer, that permission may be managed by someone else.</li>
+      <li><strong>A place to keep your clippings</strong> — your usual workflow for notes and BOT conversations is enough.</li>
+    </ul>
+    <p>Nothing else is required. There is no separate account to create before you can start clipping pages.</p>
+  </div>
+
+  <div class="card">
+    <h2>🖱️ Everyday Use Ideas</h2>
+    <p>Once the extension is in your toolbar, it tends to become a habit. Here are a few ways people use it in practice.</p>
+    <ul>
+      <li><strong>Research on a new topic.</strong> Clip five or six pages that explain the topic, collect them together, and send the whole set as context in one go.</li>
+      <li><strong>Keeping a conversation intact.</strong> Save a social thread as a post capture so the replies stay with the original message.</li>
+      <li><strong>Bug reports and support requests.</strong> Take a screenshot of what you are seeing and attach it alongside the page content.</li>
+      <li><strong>Learning something new.</strong> Capture a tutorial page and a screenshot of the finished result, then ask your BOTs questions about them.</li>
+      <li><strong>Comparing products.</strong> Clip several product pages into one collection so the details sit next to each other.</li>
+      <li><strong>Remembering later.</strong> Save pages you want to return to with the surrounding context still attached.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🔒 Privacy and Control</h2>
+    <p>You decide what gets captured. The extension only works when you click it on a page you have chosen, and the content it collects comes from pages you opened yourself.</p>
+    <p>A sensible habit is to treat clippings like any other note: avoid capturing pages that contain information you would not want to keep in a note, and remove clippings you no longer need. Because the content eventually travels to your BOTs, it is worth being deliberate about what you include.</p>
+    <p>This project is an unofficial tool. It is not published by, endorsed by, or affiliated with the official Grok Bot product or its owners. The name is used only to describe what the extension works with.</p>
+  </div>
+
+  <div class="card">
+    <h2>❓ Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Is grok-bot-clipper free?</h3>
+      <p>Yes. The extension is available from the project page at no cost. Visit this link to download the application and check the page for the current version.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Do I need to know how to code?</h3>
+      <p>No. You add it to your browser, click the button on a page, and choose what to capture. Everything happens through normal browser clicks.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Which browsers are supported?</h3>
+      <p>The extension is built for Chrome and Firefox. Use whichever one you already have on your Windows computer.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I capture just part of a page?</h3>
+      <p>Yes. You can take a screenshot of what is currently visible rather than saving the whole page, which lets you focus on the section that matters.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does it work on social posts?</h3>
+      <p>Yes. Capturing social posts is one of the main uses, and it keeps the original wording instead of relying on a retyped version.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Will it slow down my browser?</h3>
+      <p>The extension is small and only does work when you ask it to capture something. It sits quietly in your toolbar the rest of the time.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is this an official Grok Bot product?</h3>
+      <p>No. It is an unofficial, community-made extension. That is why the project page is the best place to check for updates and notes.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🛠️ Troubleshooting</h2>
+    <p>If something does not go as expected, these checks usually solve it.</p>
+    <ul>
+      <li><strong>The button does nothing.</strong> Reload the page you are on and try again. Some pages need a fresh load before an extension can work on them.</li>
+      <li><strong>You cannot find the icon.</strong> Open your browser's extensions area and pin grok-bot-clipper to the toolbar so it is always visible.</li>
+      <li><strong>A page looks incomplete after clipping.</strong> Pages that load content as you scroll can behave differently. Scroll through the page once, then capture it.</li>
+      <li><strong>The screenshot is cut off.</strong> Use the full-page capture option if you need the entire scrolling page instead of just the visible area.</li>
+      <li><strong>The download page looks different from this guide.</strong> The project page always has the newest instructions. Follow the page first, then come back here for general guidance.</li>
+      <li><strong>Your browser blocks the extension.</strong> Browser settings on managed computers can restrict extensions. If you cannot change them, ask whoever administers the computer.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>📣 Feedback and Updates</h2>
+    <p>grok-bot-clipper is an actively maintained project. New versions, fixes, and notes are published on the project page, so it is worth checking back occasionally if you want the latest improvements.</p>
+    <p>If you run into a problem or have an idea for a feature, the project page is the right place to look for how to share it. Reports from everyday users are what help an unofficial tool like this keep improving.</p>
+    <div class="btn-wrap">
+      <a class="btn" href="https://github.com/Ryangigs/grok-bot-clipper">Visit the project page</a>
+      <p class="note">Latest download and project updates</p>
+    </div>
+  </div>
+
+  <footer>
+    grok-bot-clipper — unofficial browser extension for capturing web pages, screenshots and social posts as context for your BOTs.
+  </footer>
+
+</div>
+</body>
+</html>
